@@ -53,7 +53,11 @@ Config: [`sure/compose.yml`](sure/compose.yml), based on the upstream example. S
 - Administering a headless Ubuntu server
 - Setting up secure remote access with Tailscale instead of opening ports on my router
 - Rotating secrets on a live stack: I found my install was still using the upstream example's public default database password and Rails secret, backed up the database, generated new secrets, changed the PostgreSQL role password, and debugged the resulting `password authentication failed` restart loop from the container logs
-- - Recovering from a failed kernel upgrade (`7.0.0-48-generic`) that dropped to `(initramfs)`: booted into fallback kernel `7.0.0-38-generic`, audited `/usr/share/initramfs-tools/hooks/` with `dpkg -S` to remove orphaned hooks (`casper`, `mdadm`, `btrfs`, `xfs`), rebuilt the `initrd` image, and updated GRUB
+- Recovering from a failed kernel upgrade (`7.0.0-48-generic`) that dropped to `(initramfs)`: booted into fallback kernel `7.0.0-38-generic`, audited `/usr/share/initramfs-tools/hooks/` with `dpkg -S` to remove orphaned hooks (`casper`, `mdadm`, `btrfs`, `xfs`), rebuilt the `initrd` image, and updated GRUB
+
+## Troubleshooting
+
+- [Ubuntu `(initramfs)` boot failure after kernel `7.0.0-48-generic` update](troubleshooting/initramfs-boot-failure.md) — Diagnosing and clearing orphaned `initramfs-tools` hook scripts blocking `mkinitramfs`
 
 
 ## Roadmap
